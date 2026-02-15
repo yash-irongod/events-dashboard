@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Event Dashboard</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-line container">
+      <div class="brand">
+        <div class="logo">📋</div>
+        <h1 class="main-title">Events Dashboard</h1>
+      </div>
+
+      <!-- theme toggle on the right -->
+      <div class="theme-toggle" title="Toggle light / dark" id="themeToggle" aria-label="Toggle theme" role="button">
+        <span id="themeIcon">🌙</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main container">
+
+    <!-- LEFT PANEL -->
+    <aside class="panel panel-left">
+      <h2>Create Event</h2>
+
+      <form id="form" class="event-form" autocomplete="off">
+
+        <div class="form-row">
+          <label for="EventTitle">Title</label>
+          <input required type="text" id="EventTitle" placeholder="Event title" />
+        </div>
+
+        <div class="form-row row-grid">
+          <div>
+            <label for="EventDate">Date</label>
+            <input required type="date" id="EventDate" />
+          </div>
+
+          <div>
+            <label for="Category">Category</label>
+            <select id="Category">
+              <option>Conference</option>
+              <option>Workshop</option>
+              <option>Meetup</option>
+              <option>Webinar</option>
+              <option>Social</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="Description">Description</label>
+          <textarea id="Description" rows="4" placeholder="Add helpful details..."></textarea>
+        </div>
+
+        <div class="form-row form-actions">
+          <button type="submit" class="btn btn-add">Add Event</button>
+          <button type="reset" class="btn">Reset</button>
+        </div>
+
+      </form>
+    </aside>
+
+    <!-- RIGHT PANEL -->
+    <section class="panel panel-right">
+
+      <div class="panel-header">
+        <h2>My Events</h2>
+
+        <div class="panel-controls">
+          <select id="filterCategory" aria-label="Filter by category">
+            <option value="All">All</option>
+            <option>Conference</option>
+            <option>Workshop</option>
+            <option>Meetup</option>
+            <option>Webinar</option>
+            <option>Social</option>
+          </select>
+
+          <select id="sortBy" aria-label="Sort events">
+            <option value="dateAsc">Date ↑</option>
+            <option value="dateDesc">Date ↓</option>
+          </select>
+
+          <button id="clearAllBtn" class="btn btn-danger">Remove All</button>
+        </div>
+      </div>
+
+      <div id="eventCards" class="event-cards" aria-live="polite"></div>
+
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
